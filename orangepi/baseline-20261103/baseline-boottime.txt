@@ -1,0 +1,18 @@
+Startup finished in 6.210s (kernel) + 24.522s (userspace) = 30.732s 
+graphical.target reached after 24.499s in userspace
+The time when unit became active or started is printed after the "@" character.
+The time the unit took to start is printed after the "+" character.
+
+graphical.target @24.499s
+└─multi-user.target @24.499s
+  └─blueman-mechanism.service @8.665s +15.831s
+    └─basic.target @8.653s
+      └─orangepi-hardware-optimize.service @8.625s +26ms
+        └─sysinit.target @8.609s
+          └─systemd-update-utmp.service @8.587s +20ms
+            └─systemd-tmpfiles-setup.service @8.497s +46ms
+              └─systemd-journal-flush.service @8.467s +24ms
+                └─systemd-journald.service @8.284s +177ms
+                  └─orangepi-ramlog.service @6.192s +2.083s
+                    └─var-log.mount @6.271s
+                      └─dev-zram1.device @6.000s

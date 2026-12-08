@@ -1,0 +1,31 @@
+# ble_dongle —— NimBLE central → UART0 二进制透传
+# 基于 ble_lab 实测基线 (2026-11-01), 只增不改
+
+# ---- NimBLE 栈 ----
+CONFIG_BT_ENABLED=y
+CONFIG_BT_NIMBLE_ENABLED=y
+# ATT_MTU 交换后 247: 单条 notify 载 240B (8×30B IMU2 帧) 需要
+CONFIG_BT_NIMBLE_ATT_PREFERRED_MTU=256
+# 只连原板一个
+CONFIG_BT_NIMBLE_MAX_CONNECTIONS=1
+
+# ---- tick 1kHz: vTaskDelay(1)=1tick, 精细退避依赖它 ----
+CONFIG_FREERTOS_HZ=1000
+
+# ---- 日志关净: UART0 是二进制数据流, 一个字节日志都不能混进去 ----
+# 实锤教训(LE2M报告§5.1): NimBLE INFO 每条 notify 打2行, 串口同步输出≈8ms/条直接限速
+# 调试版(DONGLE_DEBUG=1, main.c)用 printf 打里程碑, 不受日志级别影响
+CONFIG_BT_NIMBLE_LOG_LEVEL_ERROR=y
+CONFIG_LOG_DEFAULT_LEVEL_NONE=y
+
+# ---- 控制台 UART0 921600 (CH9102 → /dev/ttyACM0) ----
+# ⚠ 实测教训: ESP_CONSOLE_UART_BAUDRATE 是 promptless 符号, 在 UART_DEFAULT 下
+#   sdkconfig.defaults 赋值被静默丢弃(仍 115200, 30KB/s 数据流灌不下);
+#   必须走 CUSTOM + 显式引脚(43/44 即默认脚) 才能改波特率
+CONFIG_ESP_CONSOLE_UART_CUSTOM=y
+CONFIG_ESP_CONSOLE_UART_CUSTOM_NUM_0=y
+CONFIG_ESP_CONSOLE_UART_TX_GPIO=43
+CONFIG_ESP_CONSOLE_UART_RX_GPIO=44
+CONFIG_ESP_CONSOLE_UART_BAUDRATE=921600
+# 第二控制台走 USB-Serial-JTAG: 调试期日志可从另一口看, 不占 UART0
+CONFIG_ESP_CONSOLE_SECONDARY_USB_SERIAL_JTAG=y

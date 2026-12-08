@@ -1,0 +1,26 @@
+Module                  Size  Used by
+rfcomm                 61440  16
+l2tp_ppp               24576  0
+l2tp_core              36864  1 l2tp_ppp
+ip6_udp_tunnel         16384  1 l2tp_core
+udp_tunnel             20480  1 l2tp_core
+pppox                  16384  1 l2tp_ppp
+ppp_generic            28672  2 pppox,l2tp_ppp
+slhc                   16384  1 ppp_generic
+overlay               110592  0
+bnep                   24576  2
+zstd                   16384  8
+rtk_btusb              57344  0
+btusb                  53248  0
+8852be               4009984  0
+btrtl                  20480  1 btusb
+btbcm                  20480  1 btusb
+btintel                20480  1 btusb
+bluetooth             475136  42 btrtl,btintel,btbcm,bnep,btusb,rtk_btusb,rfcomm
+rtkm                   16384  1 8852be
+pwm_fan                16384  0
+sch_fq_codel           20480  9
+ip_tables              28672  0
+ipv6                  438272  73 l2tp_core
+pgdrv                  16384  0
+r8125                 139264  0

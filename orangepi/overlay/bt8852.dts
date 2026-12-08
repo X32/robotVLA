@@ -1,0 +1,42 @@
+/dts-v1/;
+/plugin/;
+
+/*
+ * 香橙派 5 Plus 蓝牙点亮 overlay（2026-11-01 板上验证通过，指南附录 §8）
+ *
+ * 目标节点: serial@feb90000 —— 注意 DTB 标签错位, 它叫 &uart6 不叫 uart9!
+ *   (uart9 标签指向调试口 febc0000; uart6 的默认引脚组是 uart6m1_xfer)
+ *
+ * compatible 借壳说明: vendor 6.1 内核 hci_h5 匹配表只有 rtl8822cs-bt /
+ *   rtl8723bs-bt, 没有 rtl8852bs-bt; 但 btrtl.c 的 IC 表认识 8852B
+ *   (实测最终加载 rtl_bt/rtl8852bu_fw.bin, 板上 /lib/firmware/rtl_bt/ 已有)
+ *   借 rtl8822cs 的壳(其 device_data 不带 H5_INFO_WAKEUP_DISABLE, 比 8723bs 合适)
+ *
+ * GPIO 来源: 反编译 DTB 的 wireless-bluetooth 节点(phandle 已解码):
+ *   BT,reset_gpio    = <gpio0 21 0>  → enable-gpios    (BT_REG_ON)
+ *   BT,wake_gpio     = <gpio4 22 0>  → device-wave-gpios
+ *   BT,wake_host_irq = <gpio0  0 0>  → host-wake-gpios
+ *
+ * !!! 关键: 必须 disable 掉 wireless-bluetooth 节点, 否则 vendor rfkill-bt
+ * 先抢注 BT,reset_gpio, h5 probe 报 -EBUSY(-16) —— 见指南 §8.5 子弹二
+ */
+
+&uart6 {
+	status = "okay";
+	pinctrl-names = "default";
+	pinctrl-0 = <&uart6m1_xfer &uart6m1_ctsn &uart6m1_rtsn>;
+
+	bluetooth {
+		compatible = "realtek,rtl8822cs-bt";
+		enable-gpios = <&gpio0 21 0>;
+		device-wake-gpios = <&gpio4 22 0>;
+		host-wake-gpios = <&gpio0 0 0>;
+		status = "okay";
+	};
+};
+
+/* 关掉 vendor rfkill-bt 的户口(它抢注 BT,reset_gpio 导致 h5 probe -EBUSY),
+ * GPIO 所有权让给上面的 hci_h5 bluetooth 子节点 */
+&{/wireless-bluetooth} {
+	status = "disabled";
+};

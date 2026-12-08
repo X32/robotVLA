@@ -1,0 +1,6 @@
+/dev/nvme0n1p1: UUID="17ff4e22-1dbb-4549-b714-3fe4518d43a7" TYPE="ext4" PARTUUID="5de14316-e1c6-4006-8458-3111500d1dae"
+/dev/mmcblk0p1: LABEL_FATBOOT="opi_boot" LABEL="opi_boot" UUID="99A3-C8A8" TYPE="vfat" PARTLABEL="bootfs" PARTUUID="a0b6f038-9581-b44a-983e-7ed796944ad9"
+/dev/mmcblk0p2: LABEL="opi_root" UUID="0ab5955b-be8e-4501-9f8c-d856a1603b22" TYPE="ext4" PARTUUID="bfc9114e-654c-584a-92d3-4a6dc9286f25"
+/dev/zram0: UUID="c7014628-52f4-4652-8416-4728b22aa000" TYPE="swap"
+/dev/zram1: LABEL="log2ram" UUID="d4e59e50-5126-4754-990a-b17f18a0644e" TYPE="ext4"
+/dev/mtdblock0: PTUUID="b7b5f9ab-994d-4a8f-b719-f81d7f7a2ee7" PTTYPE="gpt"

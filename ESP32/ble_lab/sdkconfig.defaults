@@ -1,0 +1,12 @@
+# BLE 最小可用配置(NimBLE 栈)
+CONFIG_BT_ENABLED=y
+CONFIG_BT_NIMBLE_ENABLED=y
+# 通告 MTU 上限: ATT_MTU=247 时单条 notify 最多载 244B(阶段4吞吐/阶段5 IMU 30B 包需要)
+CONFIG_BT_NIMBLE_ATT_PREFERRED_MTU=256
+# tick 提到 1kHz: 默认 100Hz 时 pdMS_TO_TICKS(2)=0 tick, vTaskDelay 退化成"只让出不睡",
+# 阶段5 ble_imu_task 因此在 CPU0 自旋饿死 IDLE0 触发看门狗(2026-11-01 实锤)
+CONFIG_FREERTOS_HZ=1000
+# 吞吐实测必须关 NimBLE INFO 日志: 每条 notify 产生 2 行 "GATT procedure initiated/att_handle"
+# INFO 日志, 115200 UART 同步输出阻塞 ≈8ms/条 → 把实测吞吐压到 ~125 包/s, 与 BLE 空口无关
+# (2026-11-01 由日志时间戳 8ms 周期与 122-124 包/s 对账实锤)
+CONFIG_BT_NIMBLE_LOG_LEVEL_WARNING=y

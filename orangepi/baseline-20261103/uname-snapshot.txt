@@ -1,0 +1,1 @@
+Linux orangepi5plus 5.10.160-rockchip-rk3588 #1.2.0 SMP Wed Nov 20 18:11:49 CST 2024 aarch64 aarch64 aarch64 GNU/Linux

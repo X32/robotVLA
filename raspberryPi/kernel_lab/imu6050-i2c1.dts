@@ -1,0 +1,25 @@
+/dts-v1/;
+/plugin/;
+
+/* 挂 MPU-6050 到 i2c1 (40-pin Pin3=SDA1, Pin5=SCL1) */
+/ {
+	compatible = "brcm,bcm2711";
+
+	fragment@0 {
+		target = <&i2c1>;          /* 补丁打到 i2c1 控制器节点上 */
+		__overlay__ {
+			#address-cells = <1>;  /* 子节点 reg 是 1 个 u32（I2C 地址）*/
+			#size-cells = <0>;
+			status = "okay";       /* 确保控制器使能 */
+
+			imu@68 {               /* 节点名: "名字@地址"，地址须与 reg 一致 */
+				compatible = "x32,mpu6050-lab";   /* 找驱动的暗号 */
+				reg = <0x68>;                     /* I2C 从机地址 */
+				/* 数据就绪中断: GY-521 INT → GPIO4(Pin7)。
+				 * 4=GPIO4, 2=下降沿(50µs 脉冲的结束沿, 每样本恰好一次) */
+				interrupt-parent = <&gpio>;
+				interrupts = <4 2>;
+			};
+		};
+	};
+};

@@ -1,0 +1,27 @@
+# ═══ 大型树 / 构建产物 / 依赖 ═══
+# 5.8G 树莓派内核树(独立git仓库, 非本项目归档对象)
+src/
+# 248M 内核 tarball 原始包
+orangepi/downloads/
+# ESP-IDF 等构建产物(所有工程通用)
+build/
+managed_components/
+dependencies.lock
+sdkconfig.old
+# 仅含 venv, 无归档价值
+e32-staging/
+
+# ═══ 虚拟环境 / 缓存 / 本地配置 ═══
+venv/
+.venv/
+__pycache__/
+*.pyc
+.claude/
+.vscode/
+
+# ═══ 大二进制 / 压缩包 ═══
+*.bin
+*.tar.gz
+*.tgz
+*.iso
+*.img

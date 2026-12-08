@@ -1,0 +1,20 @@
+total 115696
+drwxr-xr-x  5 root root     4096 1月   1  1970 .
+drwxr-xr-x 19 root root     4096 11月 20  2024 ..
+-rwxr-xr-x  1 root root   230456 11月 20  2024 boot.bmp
+-rwxr-xr-x  1 root root     3341 11月 20  2024 boot.cmd
+-rwxr-xr-x  1 root root     3413 11月 20  2024 boot.scr
+-rwxr-xr-x  1 root root   221867 11月 20  2024 config-5.10.160-rockchip-rk3588
+drwxr-xr-x  3 root root     4096 11月 20  2024 dtb
+drwxr-xr-x  3 root root     4096 11月 20  2024 dtb-5.10.160-rockchip-rk3588
+-rwxr-xr-x  1 root root 34327040 11月 20  2024 Image
+-rwxr-xr-x  1 root root 20149646 11月 20  2024 initrd.img-5.10.160-rockchip-rk3588
+-rwxr-xr-x  1 root root  1152056 11月 20  2024 logo.bmp
+-rwxr-xr-x  1 root root        0 11月 20  2024 .next
+-rwxr-xr-x  1 root root      175 9月  11 15:17 orangepiEnv.txt
+-rwxr-xr-x  1 root root      177 11月 20  2024 orangepiEnv.txt.bak_20260911
+-rwxr-xr-x  1 root root     1542 11月 20  2024 orangepi_first_run.txt.template
+-rwxr-xr-x  1 root root  7853403 11月 20  2024 System.map-5.10.160-rockchip-rk3588
+drwxr-xr-x  2 root root     4096 9月  10 22:05 System Volume Information
+-rwxr-xr-x  1 root root 20149710 11月 20  2024 uInitrd
+-rwxr-xr-x  1 root root 34327040 11月 20  2024 vmlinuz-5.10.160-rockchip-rk3588

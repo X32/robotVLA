@@ -1,0 +1,7 @@
+verbosity=1
+bootlogo=true
+extraargs=cma=3G
+overlay_prefix=rk3588
+fdtfile=rockchip/rk3588-orangepi-5-plus.dtb
+rootdev=UUID=0ab5955b-be8e-4501-9f8c-d856a1603b22
+rootfstype=ext4
